@@ -6,7 +6,7 @@
 <title>Citizens Health — Specialty Clinic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -39,75 +39,94 @@
     --nw: #1a5c3a; --nw-l: #e4f2eb;
   }
 
-  html, body { width:100%; height:100%; background:#000; overflow:hidden; font-family:'DM Sans',sans-serif; }
+  html, body { width:100%; height:100%; background:#000; overflow:hidden; font-family:'Inter',Arial,sans-serif; }
   #slideshow { width:100vw; height:100vh; position:relative; }
   .slide { position:absolute; inset:0; width:100%; height:100%; display:flex; opacity:0; transition:opacity 0.8s ease; pointer-events:none; }
   .slide.active { opacity:1; pointer-events:auto; }
   .dot-bg { position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle, rgba(255,255,255,0.15) 1.5px, transparent 1.5px); background-size:28px 28px; }
-  #progress-bar { position:fixed; bottom:0; left:0; height:4px; background:rgba(255,255,255,0.45); z-index:100; transition:width linear; }
+  #progress-bar { position:fixed; bottom:0; left:0; height:5px; background:#64c2dc; z-index:100; transition:width linear; }
 
   .slide-tag { display:inline-block; padding:6px 16px; border-radius:30px; font-size:clamp(12px,1.1vw,16px); font-weight:600; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:20px; }
-  .slide-headline { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.2vw,64px); line-height:1.15; letter-spacing:-0.5px; margin-bottom:18px; }
+  .slide-headline { font-family:'Oswald',Arial,sans-serif; font-size:clamp(28px,4.2vw,64px); line-height:1.15; letter-spacing:-0.5px; margin-bottom:18px; }
   .slide-body { font-size:clamp(16px,1.9vw,28px); line-height:1.55; font-weight:300; }
   .slide-body strong { font-weight:600; }
   .dept-name { display:flex; align-items:center; gap:10px; margin-top:28px; font-size:clamp(11px,1vw,15px); font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:0.6; }
   .dept-name::before { content:''; display:block; width:32px; height:2px; border-radius:2px; background:currentColor; opacity:0.5; }
 
-  .layout-stat { flex-direction:row; }
-  .layout-stat .stat-panel { width:38%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; }
-  .layout-stat .stat-num { font-family:'DM Serif Display',serif; font-size:clamp(56px,9vw,120px); line-height:1; letter-spacing:-3px; color:#fff; }
-  .layout-stat .stat-unit { font-size:clamp(14px,1.6vw,22px); font-weight:500; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-top:8px; color:#fff; text-align:center; }
-  .layout-stat .text-panel { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6% 7% 6% 5%; background:#fff; color:#1A1A1A; }
-  .layout-stat .text-panel .slide-body { color:#3D4452; }
+  /* ===== BRAND LOOK: three slide types ===== */
+  :root { --u: calc(100vw / 960); --blue:#075da6; --sky:#64c2dc; --ink:#1a1a1a; --tint:#eef6fb; --pale:#e4f1fa; }
+  .layout-stat, .layout-hero, .layout-tip, .layout-split { flex-direction:column; font-family:'Inter',Arial,sans-serif; overflow:hidden; }
+  .pill { align-self:flex-start; background:var(--pale); color:var(--blue); font-weight:600; font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; padding:calc(var(--u)*7) calc(var(--u)*14); border-radius:999px; }
+  .logo { font-family:'Oswald',Arial,sans-serif; font-weight:500; letter-spacing:.12em; text-transform:uppercase; font-size:calc(var(--u)*20); display:flex; align-items:center; }
+  .logo-light { color:#fff; } .logo-dark { color:var(--blue); }
+  .logo img { height:calc(var(--u)*40); display:block; }
+  .foot-name { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*22); letter-spacing:.14em; text-transform:uppercase; }
+  .a-body b, .b-body b, .c-body b { font-weight:600; }
 
-  .layout-hero { align-items:stretch; }
-  .layout-hero .hero-inner { flex:1; display:flex; flex-direction:column; justify-content:center; padding:9% 11%; position:relative; color:#fff; }
-  .layout-hero .slide-body { color:rgba(255,255,255,0.85); max-width:72%; }
-  .layout-hero .slide-headline { max-width:78%; }
-  .layout-hero .slide-tag { background:rgba(255,255,255,0.18); color:#fff; }
-  .layout-hero .dept-name { color:rgba(255,255,255,0.55); }
+  /* A: big number */
+  .layout-stat { background:#fff; }
+  .a-main { flex:1; display:flex; align-items:center; padding:0 calc(var(--u)*56); gap:calc(var(--u)*48); min-height:0; }
+  .a-stat { width:calc(var(--u)*360); flex-shrink:0; display:flex; flex-direction:column; align-items:center; }
+  .a-num { font-family:'Oswald',Arial,sans-serif; font-weight:600; line-height:1.1; color:var(--blue); white-space:nowrap; }
+  .a-unit { font-size:calc(var(--u)*18); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); font-weight:600; text-align:center; }
+  .a-rule { width:calc(var(--u)*2); align-self:stretch; margin:calc(var(--u)*72) 0; background:var(--sky); }
+  .a-text { flex:1; display:flex; flex-direction:column; gap:calc(var(--u)*18); }
+  .a-head { font-family:'Oswald',Arial,sans-serif; font-weight:500; line-height:1.12; color:var(--ink); }
+  .a-body { line-height:1.45; color:var(--ink); }
+  .a-stripe { height:calc(var(--u)*6); background:var(--sky); flex-shrink:0; }
+  .a-foot { height:calc(var(--u)*62); background:var(--blue); display:flex; align-items:center; justify-content:space-between; padding:0 calc(var(--u)*40); flex-shrink:0; }
+  .a-foot .foot-name { color:#fff; }
 
-  .layout-tip { flex-direction:row; }
-  .layout-tip .tip-bar { width:8px; flex-shrink:0; }
-  .layout-tip .tip-content { flex:1; display:flex; flex-direction:column; justify-content:center; padding:7% 9%; }
-  .layout-tip .slide-body { color:#3D4452; }
+  /* B: blue ground with large shape */
+  .layout-hero { background:var(--blue); position:relative; }
+  .b-art { position:absolute; }
+  .b-art svg { width:100%; height:100%; display:block; }
+  .b-text { position:absolute; left:calc(var(--u)*64); top:calc(var(--u)*56); width:calc(var(--u)*580); display:flex; flex-direction:column; gap:calc(var(--u)*20); }
+  .b-pill { align-self:flex-start; border:calc(var(--u)*2) solid var(--sky); color:#fff; font-weight:600; font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; padding:calc(var(--u)*6) calc(var(--u)*14); border-radius:999px; }
+  .b-head { font-family:'Oswald',Arial,sans-serif; font-weight:500; line-height:1.1; color:#fff; }
+  .b-body { line-height:1.45; color:#fff; }
+  .b-foot { position:absolute; left:calc(var(--u)*64); right:calc(var(--u)*64); bottom:calc(var(--u)*36); display:flex; align-items:center; justify-content:space-between; }
+  .b-foot .foot-name { color:var(--sky); }
 
-  .layout-split { flex-direction:row; }
-  .layout-split .split-left { width:46%; display:flex; flex-direction:column; justify-content:center; padding:7%; color:#fff; position:relative; }
-  .layout-split .split-right { flex:1; background:#fff; display:flex; flex-direction:column; justify-content:center; padding:7%; color:#1A1A1A; }
-  .layout-split .split-right .slide-body { color:#3D4452; }
+  /* C: type only */
+  .layout-tip, .layout-split { background:var(--tint); padding:calc(var(--u)*52) calc(var(--u)*64) calc(var(--u)*40); justify-content:space-between; }
+  .c-top { display:flex; align-items:center; gap:calc(var(--u)*16); }
+  .c-top i { width:calc(var(--u)*56); height:calc(var(--u)*5); background:var(--blue); display:block; }
+  .c-top .foot-name { color:var(--blue); font-size:calc(var(--u)*20); letter-spacing:.15em; }
+  .c-mid { display:flex; flex-direction:column; gap:calc(var(--u)*22); }
+  .c-head { font-family:'Oswald',Arial,sans-serif; font-weight:600; line-height:1.05; color:var(--blue); max-width:calc(var(--u)*820); }
+  .c-body { color:var(--ink); line-height:1.45; max-width:calc(var(--u)*760); }
+  .c-bot { display:flex; align-items:center; justify-content:space-between; }
+  .c-tag { font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); font-weight:600; }
+
 
   .layout-spotlight .photo-panel { width:38%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; color:#fff; }
-  .layout-spotlight .staff-photo { width:clamp(100px,13vw,180px); height:clamp(100px,13vw,180px); border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.4); margin-bottom:20px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:clamp(36px,5vw,64px); font-family:'DM Serif Display',serif; color:#fff; }
-  .layout-spotlight .staff-name { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.4vw,34px); color:#fff; text-align:center; line-height:1.2; }
+  .layout-spotlight .staff-photo { width:clamp(100px,13vw,180px); height:clamp(100px,13vw,180px); border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.4); margin-bottom:20px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:clamp(36px,5vw,64px); font-family:'Oswald',Arial,sans-serif; color:#fff; }
+  .layout-spotlight .staff-name { font-family:'Oswald',Arial,sans-serif; font-size:clamp(20px,2.4vw,34px); color:#fff; text-align:center; line-height:1.2; }
   .layout-spotlight .staff-title { font-size:clamp(12px,1.1vw,16px); color:rgba(255,255,255,0.75); text-align:center; margin-top:6px; font-weight:400; }
   .layout-spotlight .bio-panel { flex:1; background:#fff; display:flex; flex-direction:column; justify-content:center; padding:6% 7%; color:#1A1A1A; }
   .layout-spotlight .fun-fact-label { font-size:clamp(11px,1vw,14px); font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; opacity:0.5; margin-top:20px; }
   .layout-spotlight .fun-fact { font-size:clamp(15px,1.7vw,24px); line-height:1.5; font-weight:300; color:#3D4452; }
   .layout-spotlight .years-badge { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:clamp(12px,1vw,15px); font-weight:500; opacity:0.55; }
 
-  .layout-weather { background:#0a1628; align-items:stretch; flex-direction:row; }
-  .weather-left { width:42%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; border-right:1px solid rgba(255,255,255,0.08); }
-  .weather-icon { font-size:clamp(56px,10vw,120px); line-height:1; margin-bottom:16px; }
-  .weather-temp { font-family:'DM Serif Display',serif; font-size:clamp(52px,9vw,110px); line-height:1; color:#fff; letter-spacing:-3px; }
-  .weather-temp sup { font-size:0.4em; vertical-align:super; letter-spacing:0; opacity:0.7; }
-  .weather-desc { font-size:clamp(14px,1.8vw,24px); color:rgba(255,255,255,0.7); margin-top:8px; font-weight:300; text-align:center; }
-  .weather-location { font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.4); letter-spacing:2px; text-transform:uppercase; margin-top:10px; font-weight:500; }
-  .weather-right { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6% 7%; }
-  .weather-today { margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.1); }
-  .weather-label { font-size:clamp(10px,1vw,13px); font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:8px; }
-  .weather-hilo { font-size:clamp(18px,2.4vw,34px); color:#fff; font-weight:300; }
-  .weather-hilo .hi { color:#f5a623; font-weight:500; }
-  .weather-hilo .lo { color:#7eb8f7; }
-  .forecast-row { display:flex; gap:0; margin-top:4px; }
-  .forecast-day { flex:1; display:flex; flex-direction:column; align-items:center; padding:14px 8px; border-radius:10px; background:rgba(255,255,255,0.05); margin:0 5px; }
-  .forecast-day:first-child { margin-left:0; }
-  .forecast-day:last-child { margin-right:0; }
-  .fc-name { font-size:clamp(10px,1vw,13px); font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:8px; }
-  .fc-icon { font-size:clamp(20px,3vw,36px); margin-bottom:8px; }
-  .fc-temps { font-size:clamp(12px,1.3vw,18px); color:#fff; font-weight:300; }
-  .fc-temps .hi { color:#f5a623; font-weight:500; }
-  .fc-temps .lo { color:#7eb8f7; }
+  .layout-weather { background:#fff; flex-direction:column; font-family:'Inter',Arial,sans-serif; overflow:hidden; }
+  .w-main { flex:1; display:flex; min-height:0; }
+  .w-left { width:calc(var(--u)*380); background:var(--blue); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--u)*6); flex-shrink:0; }
+  .w-left svg { width:calc(var(--u)*110); height:calc(var(--u)*110); display:block; }
+  .w-temp { font-family:'Oswald',Arial,sans-serif; font-weight:600; font-size:calc(var(--u)*140); line-height:1.05; color:#fff; }
+  .w-desc { font-size:calc(var(--u)*24); color:#fff; text-align:center; padding:0 calc(var(--u)*20); }
+  .w-loc { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*18); letter-spacing:.17em; color:var(--sky); text-transform:uppercase; margin-top:calc(var(--u)*10); }
+  .w-right { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 calc(var(--u)*56); gap:calc(var(--u)*22); }
+  .w-hilo { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*52); line-height:1.1; color:var(--ink); margin-top:calc(var(--u)*10); }
+  .w-hilo .hi { color:var(--blue); } .w-hilo .sep { color:var(--sky); }
+  .w-rule { height:calc(var(--u)*2); background:var(--sky); }
+  .w-label { font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); font-weight:600; }
+  .w-cards { display:flex; gap:calc(var(--u)*14); }
+  .w-card { flex:1; background:var(--tint); border-radius:calc(var(--u)*12); padding:calc(var(--u)*16) 0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--u)*8); }
+  .w-card svg { width:calc(var(--u)*44); height:calc(var(--u)*44); display:block; }
+  .w-day { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*18); letter-spacing:.11em; color:var(--blue); text-transform:uppercase; }
+  .w-temps { font-size:calc(var(--u)*20); color:var(--ink); }
+  .w-temps b { font-weight:600; }
 </style>
 </head>
 <body>
@@ -127,511 +146,770 @@ const CONTENT = {
   settings: { rotation_seconds: 15 },
   slides: [
 
-    // ── NURSES WEEK — expires end of day May 11, 2026 ─────────────
+    // ── AL ────────────────────────────────────────
     {
-      id: "nurses-week-1", dept: "nw", layout: "split", active: true,
-      tag: "Nurses Week 2026",
-      headline: "The heart of healthcare.",
-      body: "Nurses are the constant presence in every patient\'s hardest moments — and the skilled, compassionate team at <strong>Citizens Health</strong> is no exception. Thank you for the care, the expertise, and the dedication you bring every single day.",
-      expires: "2026-05-12"
+      id: "al-1",
+      dept: "al",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1796",
+      unit: "Year of the first vaccine experiment",
+      headline: "The first vaccine was tested in 1796.",
+      body: "English physician Edward Jenner noticed that milkmaids who had caught cowpox seemed to be protected from smallpox. He tested the idea on a boy, and the word <strong>vaccine</strong> comes from <em>vacca</em>, the Latin word for cow."
     },
     {
-      id: "nurses-week-2", dept: "nw", layout: "hero", active: true,
-      tag: "Nurses Week 2026",
-      headline: "4 million strong — and counting.",
-      body: "Nursing is the largest healthcare profession in the United States, with over <strong>4 million registered nurses</strong> serving patients in hospitals, clinics, schools, and communities across the country. This week, we celebrate every one of them.",
-      expires: "2026-05-12"
-    },
-
-    // ── ALLERGY / IMMUNOLOGY ──────────────────────────────────────
-    {
-      id: "al-1", dept: "al", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "2B+", unit: "Antibodies possible",
-      headline: "Your immune system can recognize almost anything.",
-      body: "The human immune system is capable of generating over <strong>2 billion unique antibody shapes</strong> — each one designed to recognize a specific foreign invader. It is arguably the most complex defense system in nature."
-    },
-    {
-      id: "al-2", dept: "al", layout: "split", active: true,
+      id: "al-2",
+      dept: "al",
+      layout: "hero",
+      active: true,
       tag: "Fun Fact",
-      headline: "Allergies are a case of mistaken identity.",
-      body: "An allergic reaction occurs when the immune system identifies a harmless substance — pollen, pet dander, a peanut — as a threat and mounts a full defense. It is a remarkably sophisticated system responding to the wrong target."
+      headline: "Hay fever has nothing to do with hay and does not cause a fever.",
+      body: "The name stuck from the 1800s, when the condition was linked to harvest season. Today it refers to an allergic reaction to pollen and other airborne particles."
     },
     {
-      id: "al-3", dept: "al", layout: "hero", active: true,
+      id: "al-3",
+      dept: "al",
+      layout: "tip",
+      active: true,
       tag: "Science Fact",
-      headline: "Hygiene may be partly responsible for rising allergy rates.",
-      body: "The \'hygiene hypothesis\' proposes that reduced childhood exposure to microbes — due to cleaner modern environments — may leave the immune system without enough targets to practice on, making it more likely to overreact to harmless substances."
+      headline: "One type of antibody is behind most allergic reactions.",
+      body: "The body makes several classes of antibodies. <strong>IgE</strong> is found in very small amounts in the blood, but it can trigger cells to release histamine, which causes sneezing and itching."
     },
 
-    // ── AUDIOLOGY ─────────────────────────────────────────────────
+    // ── AU ────────────────────────────────────────
     {
-      id: "au-1", dept: "au", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "20,000", unit: "Hz — upper hearing limit",
-      headline: "Human hearing spans an enormous range.",
-      body: "The human ear can detect sounds from about <strong>20 Hz</strong> (a deep rumble) up to <strong>20,000 Hz</strong> (a high-pitched whine) — though that upper range narrows with age. Dogs can hear up to 65,000 Hz."
+      id: "au-1",
+      dept: "au",
+      layout: "stat",
+      active: true,
+      tag: "Science Fact",
+      stat: "15,000",
+      unit: "Hair cells in each cochlea",
+      headline: "Hearing depends on tiny hair cells.",
+      body: "Each inner ear holds about <strong>15,000 sensory hair cells</strong> that turn vibrations into nerve signals. In humans these cells do not regrow once they are lost."
     },
     {
-      id: "au-2", dept: "au", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "The smallest bones in your body are in your ear.",
-      body: "The malleus, incus, and stapes — collectively called the ossicles — are the three smallest bones in the human body. All three could fit together on a penny, yet they are responsible for transmitting every sound you have ever heard."
+      id: "au-2",
+      dept: "au",
+      layout: "hero",
+      active: true,
+      tag: "Did You Know?",
+      headline: "Your ears pop because of a small tube behind them.",
+      body: "The <strong>Eustachian tube</strong> connects the middle ear to the back of the throat. It opens briefly to even out air pressure, which is the pop you notice on a plane or a mountain road."
     },
     {
-      id: "au-3", dept: "au", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "Your ears never stop working — even while you sleep.",
-      body: "The auditory system remains active during sleep, continuing to process sounds and pass significant ones to the brain. This is why a familiar voice or a loud noise can wake you, while routine background sounds — like a fan — are filtered out."
+      id: "au-3",
+      dept: "au",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Your ears also help you keep your balance.",
+      body: "The inner ear contains fluid-filled canals that detect head movement. They send information to the brain about turning, tilting and speeding up."
     },
 
-    // ── CARDIOLOGY ────────────────────────────────────────────────
+    // ── CA ────────────────────────────────────────
     {
-      id: "ca-1", dept: "ca", layout: "stat", active: true,
-      tag: "Fun Fact",
-      stat: "60K", unit: "Miles of blood vessels",
-      headline: "Your circulatory system could circle the Earth.",
-      body: "If you laid all the blood vessels in your body end to end, they would stretch approximately <strong>60,000 miles</strong> — enough to circle the Earth more than twice. Most of that distance is made up of microscopic capillaries."
-    },
-    {
-      id: "ca-2", dept: "ca", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "The heart has its own electrical system.",
-      body: "Unlike any other muscle in the body, the heart generates its own electrical impulses through a built-in pacemaker called the <strong>sinoatrial node</strong>. This is why a heart can keep beating even when removed from the body — as long as it receives oxygen."
-    },
-    {
-      id: "ca-3", dept: "ca", layout: "split", active: true,
+      id: "ca-1",
+      dept: "ca",
+      layout: "stat",
+      active: true,
       tag: "History",
-      headline: "The stethoscope was invented out of modesty.",
-      body: "French physician René Laennec invented the stethoscope in 1816 because he was uncomfortable placing his ear directly against a patient\'s chest. He rolled paper into a tube and discovered it amplified heart sounds far better than direct contact."
+      stat: "1924",
+      unit: "Year of the Nobel Prize for the ECG",
+      headline: "The ECG earned a Nobel Prize.",
+      body: "Dutch physician Willem Einthoven developed the first practical <strong>electrocardiogram</strong>, which records the electrical signals of the heart. He received the 1924 Nobel Prize in Physiology or Medicine."
     },
     {
-      id: "ca-4", dept: "ca", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "The heart begins beating before the brain exists.",
-      body: "In a developing embryo, the primitive heart starts beating around <strong>3 weeks</strong> after conception — weeks before the brain or nervous system have formed. It is the first functional organ in the human body."
-    },
-
-    // ── COUNSELING SERVICES ───────────────────────────────────────
-    {
-      id: "co-1", dept: "co", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The brain physically changes when you learn new coping skills.",
-      body: "Neuroimaging studies show that therapy and counseling produce measurable changes in brain structure and activity — particularly in areas linked to emotional regulation. Learning to think differently is also learning to <strong>wire the brain differently</strong>."
-    },
-    {
-      id: "co-2", dept: "co", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "Talking about a feeling reduces its intensity.",
-      body: "Neuroscience research has found that putting emotions into words — a process called <strong>affect labeling</strong> — measurably reduces activity in the amygdala, the brain\'s emotional alarm center. It is one reason that simply talking through a difficult experience can feel like relief."
-    },
-
-    // ── DIETITIAN ─────────────────────────────────────────────────
-    {
-      id: "di-1", dept: "di", layout: "split", active: true,
-      tag: "Did You Know?",
-      headline: "The gut is sometimes called the second brain.",
-      body: "The digestive system contains over <strong>100 million nerve cells</strong> — more than the spinal cord. This enteric nervous system operates largely independently and communicates constantly with the brain via the vagus nerve."
-    },
-    {
-      id: "di-2", dept: "di", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The human gut contains trillions of microorganisms.",
-      body: "The microbiome — the community of bacteria, viruses, and fungi living in the digestive tract — contains an estimated <strong>38 trillion microorganisms</strong>. Scientists now believe this community plays a role in immunity, mood, metabolism, and far more than previously understood."
-    },
-
-    // ── ENDOCRINOLOGY ─────────────────────────────────────────────
-    {
-      id: "en-1", dept: "en", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "50+", unit: "Hormones in the body",
-      headline: "Hormones are the body\'s chemical messengers.",
-      body: "The human body produces over <strong>50 known hormones</strong>, each carrying instructions from one part of the body to another. They regulate everything from growth and metabolism to mood, reproduction, and sleep."
-    },
-    {
-      id: "en-2", dept: "en", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "The thyroid gland controls the speed of nearly everything.",
-      body: "The thyroid — a small butterfly-shaped gland in your neck — produces hormones that regulate your heart rate, body temperature, digestion, and metabolism. It is one of the most influential glands in the entire endocrine system."
-    },
-    {
-      id: "en-3", dept: "en", layout: "split", active: true,
-      tag: "Fun Fact",
-      headline: "Adrenaline acts in milliseconds.",
-      body: "When the adrenal glands release epinephrine (adrenaline) in response to stress, the effects reach the heart, lungs, and muscles in <strong>under a second</strong>. It is one of the fastest hormonal responses in the body — a survival mechanism refined over millions of years of evolution."
-    },
-
-    // ── ENT ───────────────────────────────────────────────────────
-    {
-      id: "et-1", dept: "et", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "10,000", unit: "Taste buds on the tongue",
-      headline: "Taste is more complex than it seems.",
-      body: "The average adult has between <strong>2,000 and 10,000 taste buds</strong>, most of which are on the tongue but some also line the throat and roof of the mouth. They completely replace themselves every 10–14 days."
-    },
-    {
-      id: "et-2", dept: "et", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "Your nose can detect over one trillion distinct smells.",
-      body: "For a long time scientists estimated humans could detect around 10,000 odors. A 2014 study found the actual number is likely over <strong>one trillion</strong> — making smell one of the most sensitive and underappreciated of the human senses."
-    },
-    {
-      id: "et-3", dept: "et", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "The sinuses are still not fully understood.",
-      body: "Despite being some of the most frequently treated structures in medicine, the exact function of the paranasal sinuses remains debated. Proposed roles include <strong>humidifying air, reducing skull weight, enhancing voice resonance,</strong> and producing nitric oxide — possibly all of the above."
-    },
-
-    // ── GENERAL SURGERY ───────────────────────────────────────────
-    {
-      id: "gs-1", dept: "gs", layout: "split", active: true,
+      id: "ca-2",
+      dept: "ca",
+      layout: "hero",
+      active: true,
       tag: "History",
-      headline: "Surgery was transformed by one idea: germ theory.",
-      body: "Before the 1860s, surgical infection killed the majority of patients. Joseph Lister\'s introduction of antiseptic techniques — inspired by Pasteur\'s germ theory — reduced surgical mortality dramatically and laid the foundation for modern surgery."
+      headline: "The first human heart transplant took place in 1967.",
+      body: "Surgeon Christiaan Barnard performed the operation in <strong>Cape Town, South Africa</strong>, in December 1967. Heart transplants are now performed at hospitals around the world."
     },
     {
-      id: "gs-2", dept: "gs", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "The appendix isn\'t as useless as once thought.",
-      body: "Long considered a vestigial organ, the appendix is now believed to play a role in <strong>gut microbiome maintenance</strong> — acting as a reservoir for beneficial bacteria. It may help repopulate the digestive tract after illness."
-    },
-    {
-      id: "gs-3", dept: "gs", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The liver is the only internal organ that can fully regenerate.",
-      body: "If up to <strong>70% of the liver is removed</strong>, it can regrow to its original size within weeks. This remarkable capacity has made partial liver donation between living donors possible — and has fascinated scientists studying tissue regeneration for decades."
+      id: "ca-3",
+      dept: "ca",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "The heart muscle has its own blood supply.",
+      body: "Even though the heart is full of blood, its muscle gets oxygen through the <strong>coronary arteries</strong>. These vessels branch off the aorta just after it leaves the heart."
     },
 
-    // ── GYNECOLOGY ────────────────────────────────────────────────
+    // ── CO ────────────────────────────────────────
     {
-      id: "gy-1", dept: "gy", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The uterus is one of the strongest muscles in the body.",
-      body: "Pound for pound, the uterus generates more force than almost any other muscle. During labor, uterine contractions can produce pressures exceeding <strong>100 mmHg</strong> — comparable to the grip strength of a hand squeezing at full force."
+      id: "co-1",
+      dept: "co",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1879",
+      unit: "Year of the first psychology lab",
+      headline: "Psychology became a lab science in 1879.",
+      body: "German scholar Wilhelm Wundt opened the first laboratory devoted to experimental psychology in <strong>Leipzig</strong>. Before that, the study of the mind was part of philosophy."
     },
     {
-      id: "gy-2", dept: "gy", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "Women\'s hearts beat slightly faster than men\'s.",
-      body: "On average, women\'s resting heart rates are about <strong>3–5 beats per minute faster</strong> than men\'s. Women\'s hearts are also typically smaller and pump less blood per beat, compensating with a faster rhythm to maintain the same cardiac output."
+      id: "co-2",
+      dept: "co",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The amygdala is named for an almond.",
+      body: "This small structure deep in the brain helps process emotions such as fear. Its name comes from the Greek word for <strong>almond</strong>, which describes its shape."
+    },
+    {
+      id: "co-3",
+      dept: "co",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The word emotion means to move out.",
+      body: "It comes from the Latin <em>emovere</em>, which combines <strong>out</strong> and <strong>move</strong>."
     },
 
-    // ── MATERNAL FETAL MEDICINE ───────────────────────────────────
+    // ── DI ────────────────────────────────────────
     {
-      id: "mf-1", dept: "mf", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "A fetus develops fingerprints in the womb.",
-      body: "Fingerprints begin forming around week 10 of pregnancy and are fully developed by week 24. They are shaped partly by genetics and partly by the unique movements and position of each fetus — which is why even identical twins have different fingerprints."
+      id: "di-1",
+      dept: "di",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1747",
+      unit: "Year of an early clinical trial",
+      headline: "One of the first clinical trials tested oranges and lemons.",
+      body: "In 1747, Scottish naval surgeon James Lind divided sailors with scurvy into groups and gave each a different treatment. The sailors who received <strong>citrus fruit</strong> recovered."
     },
     {
-      id: "mf-2", dept: "mf", layout: "split", active: true,
+      id: "di-2",
+      dept: "di",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Stomach acid is about as acidic as lemon juice or stronger.",
+      body: "The stomach lining makes <strong>hydrochloric acid</strong>, which helps break down food. The stomach protects itself with a layer of mucus."
+    },
+    {
+      id: "di-3",
+      dept: "di",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "Water makes up more than half of an adult's body weight.",
+      body: "Depending on age and body composition, water accounts for roughly <strong>50 to 60 percent</strong> of an adult's weight."
+    },
+
+    // ── EN ────────────────────────────────────────
+    {
+      id: "en-1",
+      dept: "en",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1921",
+      unit: "Year insulin was discovered",
+      headline: "Insulin was discovered in 1921.",
+      body: "Frederick Banting and Charles Best, working with colleagues at the University of Toronto, isolated insulin in 1921. It was first used to treat a patient in <strong>1922</strong>."
+    },
+    {
+      id: "en-2",
+      dept: "en",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The pancreas has two jobs.",
+      body: "It makes <strong>digestive enzymes</strong> that go into the small intestine. It also makes hormones, including insulin, that go into the bloodstream."
+    },
+    {
+      id: "en-3",
+      dept: "en",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The pituitary gland is about the size of a pea.",
+      body: "This small gland sits at the base of the brain. It releases hormones that control other glands, so it is often called the <strong>master gland</strong>."
+    },
+
+    // ── ET ────────────────────────────────────────
+    {
+      id: "et-1",
+      dept: "et",
+      layout: "hero",
+      active: true,
+      tag: "Did You Know?",
+      headline: "A small flap guards your windpipe every time you swallow.",
+      body: "The <strong>epiglottis</strong> folds over the opening of the windpipe while you swallow, so food and liquid go down the esophagus instead."
+    },
+    {
+      id: "et-2",
+      dept: "et",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Earwax has a purpose.",
+      body: "Earwax traps dust and has mild antibacterial properties. It also moves slowly toward the opening of the ear canal on its own."
+    },
+    {
+      id: "et-3",
+      dept: "et",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "Your nose warms and moistens the air you breathe.",
+      body: "By the time air reaches the lungs, the nose has brought it close to body temperature and added moisture to it."
+    },
+
+    // ── GS ────────────────────────────────────────
+    {
+      id: "gs-1",
+      dept: "gs",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1846",
+      unit: "Year of the first public ether demonstration",
+      headline: "Anesthesia was shown to the public in 1846.",
+      body: "On October 16, 1846, a dentist named William Morton demonstrated the use of <strong>ether</strong> during surgery at Massachusetts General Hospital. Operations were never the same afterward."
+    },
+    {
+      id: "gs-2",
+      dept: "gs",
+      layout: "hero",
+      active: true,
+      tag: "History",
+      headline: "Stitching wounds goes back thousands of years.",
+      body: "Medical writings from ancient Egypt, about 3,600 years old, describe closing wounds with <strong>sutures</strong>."
+    },
+    {
+      id: "gs-3",
+      dept: "gs",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "People can live without a gallbladder.",
+      body: "The gallbladder stores <strong>bile</strong> made by the liver and releases it to help digest fat. Without a gallbladder, the liver sends bile directly to the small intestine."
+    },
+
+    // ── GY ────────────────────────────────────────
+    {
+      id: "gy-1",
+      dept: "gy",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1920s",
+      unit: "When the Pap test was first described",
+      headline: "The Pap test was developed in the 1920s.",
+      body: "Physician George Papanicolaou described the method for examining cervical cells. Cervical cancer screening is credited with sharply lowering deaths from the disease in places where screening is widely available."
+    },
+    {
+      id: "gy-2",
+      dept: "gy",
+      layout: "hero",
+      active: true,
+      tag: "History",
+      headline: "One of the oldest medical texts is about women's health.",
+      body: "The Kahun Gynecological Papyrus from ancient Egypt is about <strong>3,800 years old</strong>. It is the oldest known medical text on the subject."
+    },
+    {
+      id: "gy-3",
+      dept: "gy",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Gynecology comes from the Greek word for woman.",
+      body: "The term combines <em>gyne</em>, meaning woman, and <em>logos</em>, meaning study."
+    },
+
+    // ── MF ────────────────────────────────────────
+    {
+      id: "mf-1",
+      dept: "mf",
+      layout: "stat",
+      active: true,
+      tag: "Did You Know?",
+      stat: "6 weeks",
+      unit: "When a heartbeat can often be seen on ultrasound",
+      headline: "A heartbeat is visible very early in pregnancy.",
+      body: "Around <strong>six weeks</strong> into pregnancy, an ultrasound can often show the flicker of a developing heart."
+    },
+    {
+      id: "mf-2",
+      dept: "mf",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The umbilical cord has three blood vessels.",
+      body: "It contains <strong>two arteries and one vein</strong>. The vein carries oxygen and nutrients to the baby, and the arteries carry waste back to the placenta."
+    },
+    {
+      id: "mf-3",
+      dept: "mf",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Babies practice breathing before they are born.",
+      body: "A developing baby makes <strong>breathing movements</strong> in the womb, even though the lungs are filled with fluid. This helps the lungs and chest muscles develop."
+    },
+
+    // ── NE ────────────────────────────────────────
+    {
+      id: "ne-1",
+      dept: "ne",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1940s",
+      unit: "When the first dialysis machine worked",
+      headline: "The first working dialysis machine was built during World War II.",
+      body: "Dutch physician Willem Kolff built an artificial kidney in the 1940s. In 1945, a patient treated with it recovered from kidney failure."
+    },
+    {
+      id: "ne-2",
+      dept: "ne",
+      layout: "hero",
+      active: true,
+      tag: "Did You Know?",
+      headline: "Kidneys are about the size of a fist.",
+      body: "You have two of them, positioned just below the rib cage on either side of the spine."
+    },
+    {
+      id: "ne-3",
+      dept: "ne",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Kidneys also make hormones.",
+      body: "One of them, <strong>erythropoietin</strong>, tells the bone marrow to make red blood cells. The kidneys also help activate vitamin D."
+    },
+
+    // ── NR ────────────────────────────────────────
+    {
+      id: "nr-1",
+      dept: "nr",
+      layout: "stat",
+      active: true,
       tag: "Amazing Fact",
-      headline: "The placenta is an organ built from scratch — and discarded.",
-      body: "The placenta is the only organ the human body grows temporarily. It forms entirely from fetal cells after implantation, serves as the baby\'s lungs, kidneys, and digestive system for nine months, then is delivered and shed. No other organ works this way."
-    },
-
-    // ── NEPHROLOGY ────────────────────────────────────────────────
-    {
-      id: "ne-1", dept: "ne", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "200L", unit: "Filtered per day",
-      headline: "Your kidneys are extraordinary filters.",
-      body: "Each day, your kidneys filter approximately <strong>200 liters of blood</strong> — producing around 1–2 liters of urine. Every drop of blood in your body passes through the kidneys roughly 40 times every 24 hours."
+      stat: "86 billion",
+      unit: "Neurons in the human brain",
+      headline: "The brain has about 86 billion neurons.",
+      body: "Each one connects to many others, which adds up to a network with trillions of connections."
     },
     {
-      id: "ne-2", dept: "ne", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "You can live a full life with just one kidney.",
-      body: "The human body is designed with two kidneys, but one healthy kidney is sufficient to filter the blood and maintain normal function. The remaining kidney gradually grows to compensate — a phenomenon called <strong>compensatory hypertrophy</strong>."
-    },
-    {
-      id: "ne-3", dept: "ne", layout: "split", active: true,
-      tag: "Fun Fact",
-      headline: "The kidneys maintain a precise chemical balance around the clock.",
-      body: "Blood pH must stay within a very narrow range — between 7.35 and 7.45 — to sustain life. The kidneys are the primary long-term regulator of this balance, constantly adjusting the composition of blood with extraordinary precision."
-    },
-
-    // ── NEUROLOGY ─────────────────────────────────────────────────
-    {
-      id: "nr-1", dept: "nr", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "86B", unit: "Neurons in the brain",
-      headline: "The human brain is the most complex object known.",
-      body: "Your brain contains approximately <strong>86 billion neurons</strong>, each connected to thousands of others — creating an estimated 100 trillion synaptic connections. The number of possible brain states exceeds the number of atoms in the observable universe."
-    },
-    {
-      id: "nr-2", dept: "nr", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "Nerve signals travel at up to 270 miles per hour.",
-      body: "The fastest nerve signals in the body — carried by heavily myelinated fibers — travel at speeds up to <strong>270 mph</strong>. That\'s roughly the speed of the fastest land vehicles ever built, happening continuously inside your body."
-    },
-    {
-      id: "nr-3", dept: "nr", layout: "tip", active: true,
+      id: "nr-2",
+      dept: "nr",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "The brain uses about 20% of the body\'s energy.",
-      body: "Despite making up only about 2% of body weight, the brain consumes roughly <strong>20% of the body\'s total energy</strong> — most of it used to maintain the electrical potential of neurons even when they\'re not actively firing. The brain has no energy storage, so it demands a continuous supply."
+      headline: "The brain itself cannot feel pain.",
+      body: "Brain tissue has no pain receptors. This is why surgeons can sometimes operate on the brain while the patient is awake. Headaches come from nearby structures such as blood vessels and the coverings of the brain."
+    },
+    {
+      id: "nr-3",
+      dept: "nr",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Neurons do not touch each other.",
+      body: "A tiny gap called a <strong>synapse</strong> sits between them. Signals cross it using chemical messengers called neurotransmitters."
     },
 
-    // ── ONCOLOGY / HEMATOLOGY ─────────────────────────────────────
+    // ── ON ────────────────────────────────────────
     {
-      id: "on-1", dept: "on", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "37T", unit: "Cells in the body",
-      headline: "Cancer begins with a single cell.",
-      body: "The human body contains approximately <strong>37 trillion cells</strong>. Cancer begins when just one of them develops mutations that cause it to grow and divide without the normal controls — a reminder of how precisely regulated healthy cell growth really is."
-    },
-    {
-      id: "on-2", dept: "on", layout: "split", active: true,
+      id: "on-1",
+      dept: "on",
+      layout: "stat",
+      active: true,
       tag: "History",
-      headline: "Blood transfusion has been saving lives since 1818.",
-      body: "The first successful human blood transfusion was performed by British obstetrician James Blundell in <strong>1818</strong>, saving a patient suffering from hemorrhage. It was a landmark moment in the history of hematology and surgery."
+      stat: "1901",
+      unit: "Year blood types were discovered",
+      headline: "Blood groups were discovered in 1901.",
+      body: "Karl Landsteiner identified the <strong>A, B and O</strong> blood groups. He won the Nobel Prize in 1930, and his work made safe blood transfusion possible."
     },
     {
-      id: "on-3", dept: "on", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The immune system destroys abnormal cells every day.",
-      body: "The body\'s immune surveillance system constantly scans for cells that have developed abnormal mutations and eliminates them before they can grow. Scientists believe this process quietly prevents countless potential problems throughout a person\'s lifetime."
-    },
-
-    // ── OPHTHALMOLOGY ─────────────────────────────────────────────
-    {
-      id: "op-1", dept: "op", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "7M", unit: "Cone cells in each eye",
-      headline: "Your eyes are remarkably precise instruments.",
-      body: "Each human eye contains approximately <strong>7 million cone cells</strong> for color vision and 120 million rod cells for detecting light and motion. Together they allow you to distinguish roughly 10 million different colors."
-    },
-    {
-      id: "op-2", dept: "op", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "Your eyes see the world upside down — and the brain flips it.",
-      body: "The lens of the eye projects an <strong>inverted image</strong> onto the retina. The brain automatically corrects for this, interpreting the signal as right-side up. Experiments where subjects wore inverting glasses found the brain adapted within days."
-    },
-    {
-      id: "op-3", dept: "op", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "The cornea has no blood vessels.",
-      body: "The cornea — the clear front surface of the eye — is one of the only tissues in the body with <strong>no blood supply</strong>. It receives oxygen directly from the air and nutrients from the tears and fluid behind it. This transparency is essential for clear vision."
-    },
-
-    // ── ORTHOPEDICS ───────────────────────────────────────────────
-    {
-      id: "or-1", dept: "or", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "206", unit: "Bones in the adult body",
-      headline: "You\'re born with nearly 300 bones.",
-      body: "Babies are born with around <strong>270–300 bones</strong>, many of which gradually fuse together. By adulthood the skeleton settles at <strong>206 bones</strong> — a process that isn\'t fully complete until the mid-20s."
-    },
-    {
-      id: "or-2", dept: "or", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The knee is the largest and most complex joint in the body.",
-      body: "It is held together by <strong>four major ligaments, two menisci, and over a dozen tendons</strong>, yet it is essentially a hinge designed to handle forces several times your body weight with every step."
-    },
-
-    // ── PAIN MANAGEMENT ───────────────────────────────────────────
-    {
-      id: "pm-1", dept: "pm", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "Pain is a signal, not a sensation.",
-      body: "Pain is not simply detected by the body — it is <strong>constructed by the brain</strong> based on incoming signals, memory, emotion, and context. Two people with identical injuries can experience pain very differently, which is why pain science has become one of the most active fields in medicine."
-    },
-    {
-      id: "pm-2", dept: "pm", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "The body produces its own natural painkillers.",
-      body: "Endorphins — the body\'s naturally produced opioids — were discovered in 1975. The word is a contraction of <strong>\'endogenous morphine\'</strong> — meaning morphine produced from within. They are released during exercise, laughter, and even certain foods."
-    },
-    {
-      id: "pm-3", dept: "pm", layout: "split", active: true,
+      id: "on-2",
+      dept: "on",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "Chronic pain can change the structure of the brain.",
-      body: "Long-term pain is associated with measurable changes in brain gray matter density, particularly in regions involved in emotional regulation and decision-making. This is one reason chronic pain is now understood as a <strong>condition of the nervous system</strong>, not just the site of injury."
-    },
-
-    // ── PODIATRY ──────────────────────────────────────────────────
-    {
-      id: "po-1", dept: "po", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "26", unit: "Bones per foot",
-      headline: "Your feet are architectural marvels.",
-      body: "Each foot contains <strong>26 bones, 33 joints, and over 100 muscles, tendons, and ligaments</strong>. Together, your two feet contain nearly a quarter of all the bones in your entire body."
+      headline: "Platelets are not whole cells.",
+      body: "They are small fragments that break off from large cells in the bone marrow. They help blood clot when a vessel is damaged."
     },
     {
-      id: "po-2", dept: "po", layout: "split", active: true,
+      id: "on-3",
+      dept: "on",
+      layout: "tip",
+      active: true,
       tag: "Fun Fact",
-      headline: "The average person walks 100,000 miles in a lifetime.",
-      body: "Over the course of a lifetime, the average person takes enough steps to walk approximately <strong>100,000 miles</strong> — roughly four times around the circumference of the Earth. The feet absorb the equivalent of hundreds of tons of force each day."
-    },
-    {
-      id: "po-3", dept: "po", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "Toenails and fingernails grow at different speeds.",
-      body: "Fingernails grow roughly <strong>three times faster</strong> than toenails — about 3mm per month versus 1mm. The nail on the middle finger grows fastest of all. Both are made of keratin, the same protein that forms hair and the outer layer of skin."
+      headline: "The word cancer comes from the Greek word for crab.",
+      body: "<em>Karkinos</em> is often credited to Hippocrates, who thought the swollen blood vessels around a tumor looked like the legs of a crab."
     },
 
-    // ── PSYCHIATRY ────────────────────────────────────────────────
+    // ── OP ────────────────────────────────────────
     {
-      id: "ps-1", dept: "ps", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "Sleep and mental health are deeply connected.",
-      body: "The relationship between sleep and mental health runs in both directions — mental health conditions can disrupt sleep, and disrupted sleep can affect mood, cognition, and emotional regulation. Researchers now consider <strong>sleep a pillar of mental health</strong>, alongside diet and exercise."
-    },
-    {
-      id: "ps-2", dept: "ps", layout: "tip", active: true,
+      id: "op-1",
+      dept: "op",
+      layout: "stat",
+      active: true,
       tag: "Science Fact",
-      headline: "The brain\'s prefrontal cortex isn\'t fully developed until age 25.",
-      body: "The prefrontal cortex — responsible for decision-making, impulse control, and long-term planning — is the <strong>last region of the brain to mature</strong>. This is one reason adolescent and young adult behavior looks different from adult behavior at a neurological level."
+      stat: "6",
+      unit: "Muscles move each eye",
+      headline: "Six muscles control each eye.",
+      body: "They rotate the eye up, down, left and right, and they work together so both eyes point at the same spot."
     },
     {
-      id: "ps-3", dept: "ps", layout: "split", active: true,
-      tag: "Did You Know?",
-      headline: "Dreams occur in every sleep cycle — not just deep sleep.",
-      body: "While the most vivid dreams happen during REM sleep, research has shown that dreaming occurs across all sleep stages. The brain appears to use dreaming to <strong>process emotional experiences, consolidate memories,</strong> and run simulations of future scenarios."
-    },
-
-    // ── PULMONOLOGY ───────────────────────────────────────────────
-    {
-      id: "pu-1", dept: "pu", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "300M", unit: "Alveoli in the lungs",
-      headline: "Your lungs have an enormous surface area.",
-      body: "The lungs contain approximately <strong>300 million tiny air sacs</strong> called alveoli. Spread flat, the total surface area of both lungs would cover roughly half a tennis court — all of it packed into a space about the size of a football."
-    },
-    {
-      id: "pu-2", dept: "pu", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "You breathe about 22,000 times every day.",
-      body: "Most of those breaths happen completely without conscious thought, regulated by the brainstem. Over a lifetime, the average person takes around <strong>600 million breaths</strong> — an involuntary process running continuously from the first moment of life."
-    },
-    {
-      id: "pu-3", dept: "pu", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "The left and right lungs are not the same size.",
-      body: "The <strong>right lung is larger</strong> than the left, with three lobes compared to the left\'s two. The left lung is smaller to make room for the heart, which sits slightly left of center in the chest. Together they weigh about 2.5 pounds."
-    },
-
-    // ── RHEUMATOLOGY ──────────────────────────────────────────────
-    {
-      id: "rh-1", dept: "rh", layout: "split", active: true,
-      tag: "Did You Know?",
-      headline: "Joints aren\'t just hinges — they\'re living tissue.",
-      body: "Synovial joints — the kind found in knees, shoulders, and hips — are lined with a membrane that produces <strong>synovial fluid</strong>, a natural lubricant more slippery than ice on ice. This fluid is what allows joints to move with minimal friction for decades."
-    },
-    {
-      id: "rh-2", dept: "rh", layout: "tip", active: true,
+      id: "op-2",
+      dept: "op",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "Inflammation is a feature, not just a flaw.",
-      body: "Inflammation is the immune system\'s first response to injury or infection — a carefully orchestrated process involving chemical signals, white blood cells, and increased blood flow. In autoimmune conditions, that process <strong>activates without an external trigger</strong>."
+      headline: "Each tear has three layers.",
+      body: "The tear film has an oily outer layer, a watery middle layer and a thin inner layer of mucus. The oil slows evaporation, and the mucus helps the tear spread evenly."
     },
     {
-      id: "rh-3", dept: "rh", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "There are over 100 distinct types of arthritis.",
-      body: "Most people think of arthritis as a single condition, but it is actually an umbrella term covering more than <strong>100 different diseases</strong> affecting joints, surrounding tissue, and connective tissue throughout the body."
-    },
-
-    // ── UROLOGY ───────────────────────────────────────────────────
-    {
-      id: "ur-1", dept: "ur", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "1–2L", unit: "Urine produced daily",
-      headline: "The urinary system is a precision filtration network.",
-      body: "The kidneys, bladder, and urinary tract work together to process around <strong>200 liters of blood</strong> daily, extracting waste and producing 1–2 liters of urine. The entire system operates continuously, day and night, without a single conscious command."
-    },
-    {
-      id: "ur-2", dept: "ur", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "The bladder is far more elastic than most people realize.",
-      body: "A typical human bladder can comfortably hold about <strong>16 ounces of urine</strong> before sending the signal to urinate — but it can stretch to hold nearly twice that. The muscular wall is designed to expand and contract thousands of times over a lifetime."
-    },
-    {
-      id: "ur-3", dept: "ur", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "The kidney stone is one of the oldest documented medical conditions.",
-      body: "Kidney stones have been found in Egyptian mummies dating back over <strong>7,000 years</strong>, making them one of the oldest known human ailments. Ancient physicians in Egypt, India, and Greece all described and attempted to treat them."
+      id: "op-3",
+      dept: "op",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "The eye has two kinds of light-sensing cells.",
+      body: "<strong>Cones</strong> detect color and fine detail in bright light. <strong>Rods</strong> work in dim light but do not see color."
     },
 
-    // ── VASCULAR SURGERY ──────────────────────────────────────────
+    // ── OR ────────────────────────────────────────
     {
-      id: "va-1", dept: "va", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "1.5 gal", unit: "Blood pumped per minute",
-      headline: "The heart is an extraordinary pump.",
-      body: "At rest, the heart pumps about <strong>1.5 gallons of blood per minute</strong>. During intense exercise, that figure can climb to over 5 gallons per minute. Over an average lifetime, the heart pumps enough blood to fill more than three supertankers."
-    },
-    {
-      id: "va-2", dept: "va", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "Arteries and veins are fundamentally different structures.",
-      body: "Arteries carry oxygenated blood away from the heart under high pressure, with thick muscular walls built to withstand the force. Veins carry blood back at low pressure, with thinner walls and one-way valves to prevent backflow."
-    },
-    {
-      id: "va-3", dept: "va", layout: "split", active: true,
+      id: "or-1",
+      dept: "or",
+      layout: "stat",
+      active: true,
       tag: "History",
-      headline: "The first vascular surgery was performed in 1906.",
-      body: "Alexis Carrel developed the technique of <strong>suturing blood vessels</strong> in the early 1900s — work so groundbreaking it earned him the Nobel Prize in 1912. His methods became the foundation of modern vascular and transplant surgery."
-    },
-
-    // ── SLEEP MEDICINE ────────────────────────────────────────────
-    {
-      id: "sl-1", dept: "sl", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The brain is remarkably active during sleep.",
-      body: "Sleep is not a passive state — during REM sleep, the brain is nearly as active as when awake. Scientists believe this is when the brain <strong>consolidates memories, processes emotions, and clears metabolic waste</strong> accumulated during the day."
+      stat: "1960s",
+      unit: "Decade of the modern hip replacement",
+      headline: "The modern hip replacement was developed in the 1960s.",
+      body: "British surgeon Sir John Charnley designed a low-friction hip replacement that became the model for later designs."
     },
     {
-      id: "sl-2", dept: "sl", layout: "tip", active: true,
-      tag: "Science Fact",
-      headline: "Every species with a nervous system sleeps.",
-      body: "From fruit flies to elephants, every animal studied with a nervous system shows some form of sleep. Even jellyfish, which have no brain, exhibit sleep-like states. Scientists consider this near-universal behavior one of the strongest signals that <strong>sleep is biologically essential</strong>."
-    },
-    {
-      id: "sl-3", dept: "sl", layout: "split", active: true,
-      tag: "Science Fact",
-      headline: "Sleep deprivation affects the body as profoundly as alcohol.",
-      body: "Studies have shown that being awake for <strong>17–19 hours</strong> produces cognitive impairment equivalent to a blood alcohol level of 0.05%. After 24 hours without sleep, impairment matches a 0.10% blood alcohol level — above the legal driving limit in every U.S. state."
-    },
-
-    // ── SPECIALTY SURGERY ─────────────────────────────────────────
-    {
-      id: "ss-1", dept: "ss", layout: "split", active: true,
+      id: "or-2",
+      dept: "or",
+      layout: "hero",
+      active: true,
       tag: "History",
-      headline: "Laparoscopic surgery changed everything in 1987.",
-      body: "The first laparoscopic cholecystectomy (gallbladder removal) was performed in <strong>1987</strong> in France. Within a decade it had become the standard approach worldwide — transforming a week-long hospital stay into a same-day outpatient procedure."
+      headline: "Plaster casts date to 1851.",
+      body: "Dutch military surgeon Antonius Mathijsen developed the plaster-of-Paris bandage. Soaked in water, it hardens into a rigid cast."
     },
     {
-      id: "ss-2", dept: "ss", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "Robotic surgery doesn\'t mean the robot operates alone.",
-      body: "In robotic-assisted surgery, a surgeon controls every movement in real time from a console — the robotic system simply translates those movements into smaller, more precise actions than the human hand can achieve alone. The surgeon is <strong>always in complete control</strong>."
+      id: "or-3",
+      dept: "or",
+      layout: "tip",
+      active: true,
+      tag: "History",
+      headline: "Arthroscopy began about a century ago.",
+      body: "Around 1919, Japanese physician Kenji Takagi used a small scope to look inside a knee joint. Today arthroscopy lets surgeons work through very small incisions."
     },
 
-    // ── SPINAL SURGERY ────────────────────────────────────────────
+    // ── PM ────────────────────────────────────────
     {
-      id: "sp-1", dept: "sp", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "33", unit: "Vertebrae in the spine",
-      headline: "The spine is flexible by design.",
-      body: "The adult spine contains <strong>33 vertebrae</strong> stacked in a precise S-shaped curve. That curve isn\'t a structural flaw — it acts as a spring, distributing mechanical forces and giving the spine both strength and remarkable flexibility."
+      id: "pm-1",
+      dept: "pm",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1965",
+      unit: "Year of the gate control theory",
+      headline: "Rubbing a bumped elbow helps for a reason.",
+      body: "In 1965, Ronald Melzack and Patrick Wall proposed the <strong>gate control theory</strong>. Touch signals travel to the spinal cord and can compete with pain signals there."
     },
     {
-      id: "sp-2", dept: "sp", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "You are slightly taller in the morning than at night.",
-      body: "The <strong>intervertebral discs</strong> between your vertebrae act like sponges, absorbing fluid during rest and compressing under the weight of gravity throughout the day. Most people are about half an inch taller when they first wake up than when they go to bed."
+      id: "pm-2",
+      dept: "pm",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "There are fast pain signals and slow pain signals.",
+      body: "Stub your toe and you feel a sharp pain first, then a dull ache. The two sensations travel on different types of nerve fibers, and the sharp one arrives first."
+    },
+    {
+      id: "pm-3",
+      dept: "pm",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The word pain comes from the Latin word for penalty.",
+      body: "<em>Poena</em> meant punishment, and the word passed through French into English."
     },
 
-    // ── STAFF SPOTLIGHTS — add yours here ─────────────────────────
-    // {
-    //   id: "spotlight-1", dept: "ca", layout: "spotlight", active: false,
-    //   name: "Jane Doe, MD",
-    //   title: "Cardiologist",
-    //   years: 8,
-    //   bio: "Dr. Doe specializes in interventional cardiology and heart failure management.",
-    //   fun_fact: "She hiked the entire Colorado Trail last summer — 500 miles in 28 days.",
-    //   photo: ""
-    // },
+    // ── PO ────────────────────────────────────────
+    {
+      id: "po-1",
+      dept: "po",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The Achilles tendon is named for a Greek hero.",
+      body: "In the myth, Achilles could only be wounded at his heel. The tendon that attaches the calf muscles to the heel bone is the <strong>largest tendon</strong> in the body."
+    },
+    {
+      id: "po-2",
+      dept: "po",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The big toe does a lot of work.",
+      body: "The big toe carries a large share of your weight at the moment you push off the ground, and it helps with balance while you walk."
+    },
+    {
+      id: "po-3",
+      dept: "po",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Podiatry comes from the Greek word for foot.",
+      body: "The word combines <em>pous</em>, meaning foot, with a root meaning healing."
+    },
+
+    // ── PS ────────────────────────────────────────
+    {
+      id: "ps-1",
+      dept: "ps",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1808",
+      unit: "Year the term psychiatry was coined",
+      headline: "The word psychiatry is just over 200 years old.",
+      body: "German physician Johann Christian Reil coined the term in 1808, combining Greek words for <strong>mind</strong> and <strong>healing</strong>."
+    },
+    {
+      id: "ps-2",
+      dept: "ps",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The brain uses dozens of chemical messengers.",
+      body: "Neurons communicate using <strong>neurotransmitters</strong> such as serotonin, dopamine and GABA. Each one is used in several different parts of the brain."
+    },
+    {
+      id: "ps-3",
+      dept: "ps",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The hippocampus is named for a seahorse.",
+      body: "The hippocampus plays a central role in forming new memories. Its curved shape reminded early anatomists of the sea creature, which is called <em>hippokampos</em> in Greek."
+    },
+
+    // ── PU ────────────────────────────────────────
+    {
+      id: "pu-1",
+      dept: "pu",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The lungs have no muscles of their own.",
+      body: "Breathing is powered by the <strong>diaphragm</strong> and the muscles between the ribs. When the diaphragm moves down, the lungs expand and air flows in."
+    },
+    {
+      id: "pu-2",
+      dept: "pu",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Tiny hairs sweep your airways clean.",
+      body: "The airways are lined with <strong>cilia</strong>, which beat in a coordinated way to move mucus and trapped particles upward toward the throat."
+    },
+    {
+      id: "pu-3",
+      dept: "pu",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "A hiccup is a spasm of the diaphragm.",
+      body: "The diaphragm contracts suddenly and the vocal cords snap shut, which makes the <strong>hic</strong> sound."
+    },
+
+    // ── RH ────────────────────────────────────────
+    {
+      id: "rh-1",
+      dept: "rh",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Rheumatology is named for something that flows.",
+      body: "<em>Rheuma</em> is the Greek word for a stream. Ancient physicians thought the pain in joints was caused by fluids flowing through the body."
+    },
+    {
+      id: "rh-2",
+      dept: "rh",
+      layout: "hero",
+      active: true,
+      tag: "History",
+      headline: "Gout was described by Hippocrates.",
+      body: "The condition has been known for over <strong>2,400 years</strong>. It is caused by crystals that form in a joint when uric acid builds up."
+    },
+    {
+      id: "rh-3",
+      dept: "rh",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Cartilage is mostly water.",
+      body: "Healthy joint cartilage is roughly <strong>65 to 80 percent water</strong>. That water content is part of what lets it cushion the joint."
+    },
+
+    // ── UR ────────────────────────────────────────
+    {
+      id: "ur-1",
+      dept: "ur",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1954",
+      unit: "Year of the first successful kidney transplant",
+      headline: "The first successful kidney transplant took place in 1954.",
+      body: "Dr. Joseph Murray performed the operation in Boston between identical twins. He received the Nobel Prize in 1990 for his work on transplantation."
+    },
+    {
+      id: "ur-2",
+      dept: "ur",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Urology covers two body systems.",
+      body: "Urologists treat the urinary tract in everyone, and they also treat the male reproductive system."
+    },
+    {
+      id: "ur-3",
+      dept: "ur",
+      layout: "tip",
+      active: true,
+      tag: "History",
+      headline: "The cystoscope was developed in the 1870s.",
+      body: "German physician Max Nitze built an instrument that let doctors see inside the bladder using a lens and a light."
+    },
+
+    // ── VA ────────────────────────────────────────
+    {
+      id: "va-1",
+      dept: "va",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The aorta is about as wide as a garden hose.",
+      body: "It is the body's largest artery, and it measures roughly <strong>one inch</strong> across where it leaves the heart."
+    },
+    {
+      id: "va-2",
+      dept: "va",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Veins in your legs have one-way valves.",
+      body: "Small flaps inside the veins keep blood moving back toward the heart and prevent it from flowing backward."
+    },
+    {
+      id: "va-3",
+      dept: "va",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The carotid arteries are named for sleep.",
+      body: "The two carotid arteries in the neck carry blood to the brain. The name comes from a Greek word meaning <strong>to put to sleep</strong>."
+    },
+
+    // ── SL ────────────────────────────────────────
+    {
+      id: "sl-1",
+      dept: "sl",
+      layout: "stat",
+      active: true,
+      tag: "Science Fact",
+      stat: "90",
+      unit: "Minutes in a typical sleep cycle",
+      headline: "A night of sleep moves through cycles of about 90 minutes.",
+      body: "Each cycle passes through lighter and deeper stages and includes a period of REM sleep. Most people go through <strong>four to six</strong> cycles a night."
+    },
+    {
+      id: "sl-2",
+      dept: "sl",
+      layout: "hero",
+      active: true,
+      tag: "History",
+      headline: "REM sleep was discovered in 1953.",
+      body: "Researchers Eugene Aserinsky and Nathaniel Kleitman noticed periods of rapid eye movement during sleep, and it changed how scientists understood sleep."
+    },
+    {
+      id: "sl-3",
+      dept: "sl",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "People spend about a third of their lives asleep.",
+      body: "Over a lifetime, that adds up to many years."
+    },
+
+    // ── SS ────────────────────────────────────────
+    {
+      id: "ss-1",
+      dept: "ss",
+      layout: "stat",
+      active: true,
+      tag: "History",
+      stat: "1890s",
+      unit: "Decade surgical gloves were introduced",
+      headline: "Surgical gloves came into use in the 1890s.",
+      body: "Surgeon William Halsted at Johns Hopkins began using rubber gloves to protect a nurse's skin from harsh disinfectants. They later became standard in operating rooms."
+    },
+    {
+      id: "ss-2",
+      dept: "ss",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The word surgery means hand work.",
+      body: "It comes from the Greek <em>cheirourgia</em>, which combines the words for <strong>hand</strong> and <strong>work</strong>."
+    },
+    {
+      id: "ss-3",
+      dept: "ss",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Microsurgery works on vessels about a millimeter wide.",
+      body: "Using an operating microscope and very fine instruments, surgeons can reconnect blood vessels and nerves."
+    },
+
+    // ── SP ────────────────────────────────────────
+    {
+      id: "sp-1",
+      dept: "sp",
+      layout: "stat",
+      active: true,
+      tag: "Science Fact",
+      stat: "24",
+      unit: "Movable vertebrae in the spine",
+      headline: "Most of the spine is made of 24 movable vertebrae.",
+      body: "There are <strong>7 in the neck, 12 in the chest and 5 in the lower back</strong>. Below them, the sacrum and tailbone are fused."
+    },
+    {
+      id: "sp-2",
+      dept: "sp",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The spinal cord is shorter than the spine.",
+      body: "In adults the spinal cord is about 18 inches long and ends near the top of the lower back. The nerves below it spread out in a bundle that looks like a horse's tail."
+    },
+    {
+      id: "sp-3",
+      dept: "sp",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Giraffes and humans have the same number of neck vertebrae.",
+      body: "Both have <strong>seven</strong>. Almost all mammals do, whatever the length of the neck."
+    },
 
   ]
 };
@@ -673,7 +951,21 @@ const DEPT = {
 // =====================================================================
 const WEATHER_LAT = 39.3953;
 const WEATHER_LON = -101.0521;
-const WMO_ICON = { 0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️',96:'⛈️',99:'⛈️' };
+const WMO_KIND = { 0:'sun',1:'sun',2:'partly',3:'cloud',45:'fog',48:'fog',51:'rain',53:'rain',55:'rain',56:'rain',57:'rain',61:'rain',63:'rain',65:'rain',66:'rain',67:'rain',71:'snow',73:'snow',75:'snow',77:'snow',80:'rain',81:'rain',82:'storm',85:'snow',86:'snow',95:'storm',96:'storm',99:'storm' };
+const CLOUD = '<circle cx="42" cy="70" r="22"/><circle cx="72" cy="58" r="28"/><rect x="30" y="70" width="64" height="22" rx="11"/>';
+const WX_ART = {
+  sun:    '<circle cx="60" cy="60" r="26"/><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="60" y1="8" x2="60" y2="22"/><line x1="60" y1="98" x2="60" y2="112"/><line x1="8" y1="60" x2="22" y2="60"/><line x1="98" y1="60" x2="112" y2="60"/><line x1="23" y1="23" x2="33" y2="33"/><line x1="87" y1="87" x2="97" y2="97"/><line x1="23" y1="97" x2="33" y2="87"/><line x1="87" y1="33" x2="97" y2="23"/></g>',
+  partly: '<circle cx="38" cy="40" r="20"/><g transform="translate(12 12)">' + CLOUD + '</g>',
+  cloud:  '<g transform="translate(0 -4)">' + CLOUD + '</g>',
+  fog:    '<g stroke="currentColor" stroke-width="9" stroke-linecap="round"><line x1="22" y1="34" x2="98" y2="34"/><line x1="14" y1="58" x2="90" y2="58"/><line x1="22" y1="82" x2="98" y2="82"/></g>',
+  rain:   '<g transform="translate(0 -14)">' + CLOUD + '</g><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="44" y1="88" x2="38" y2="104"/><line x1="64" y1="88" x2="58" y2="104"/><line x1="84" y1="88" x2="78" y2="104"/></g>',
+  snow:   '<g transform="translate(0 -14)">' + CLOUD + '</g><circle cx="44" cy="96" r="6"/><circle cx="64" cy="106" r="6"/><circle cx="84" cy="96" r="6"/>',
+  storm:  '<g transform="translate(0 -16)">' + CLOUD + '</g><polygon points="64,78 46,104 60,104 52,120 80,92 64,92 72,78"/>',
+};
+function wxIcon(code, color) {
+  const art = WX_ART[WMO_KIND[code]] || WX_ART.cloud;
+  return `<svg aria-hidden="true" viewBox="0 0 120 120" fill="${color}" style="color:${color}">${art}</svg>`;
+}
 const WMO_DESC = { 0:'Clear skies',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Heavy showers',82:'Violent showers',95:'Thunderstorm',96:'Thunderstorm w/ hail',99:'Heavy thunderstorm' };
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
@@ -688,35 +980,29 @@ async function fetchWeather() {
 function buildWeatherSlide(data) {
   const el = document.createElement('div');
   el.className = 'slide layout-weather';
+  const foot = `<div class="a-stripe"></div><div class="a-foot"><div class="foot-name">Weather</div></div>`;
   if (!data) {
-    el.innerHTML = `<div class="weather-left"><div class="weather-icon">☁️</div><div class="weather-desc">Weather unavailable</div><div class="weather-location">Colby, KS</div></div><div class="weather-right"><div class="weather-label">Check back soon</div></div>`;
+    el.innerHTML = `<div class="w-main"><div class="w-left">${wxIcon(3, '#64c2dc')}<div class="w-desc">Weather unavailable</div><div class="w-loc">Colby, KS</div></div><div class="w-right"><div class="w-label">Check back soon</div></div></div>${foot}`;
     return el;
   }
   const cur = data.current, daily = data.daily;
   const temp = Math.round(cur.temperature_2m), code = cur.weathercode;
-  const icon = WMO_ICON[code]||'🌡️', desc = WMO_DESC[code]||'Current conditions';
+  const desc = WMO_DESC[code] || 'Current conditions';
   const hi0 = Math.round(daily.temperature_2m_max[0]), lo0 = Math.round(daily.temperature_2m_min[0]);
-  const forecast = [1,2,3].map(i => {
-    const d = new Date(daily.time[i]+'T12:00:00');
-    return { day:DAYS[d.getDay()], icon:WMO_ICON[daily.weathercode[i]]||'🌡️', hi:Math.round(daily.temperature_2m_max[i]), lo:Math.round(daily.temperature_2m_min[i]) };
-  });
+  const cards = [1, 2, 3].map(i => {
+    const d = new Date(daily.time[i] + 'T12:00:00');
+    return `<div class="w-card"><div class="w-day">${DAYS[d.getDay()]}</div>${wxIcon(daily.weathercode[i], '#075da6')}<div class="w-temps"><b>${Math.round(daily.temperature_2m_max[i])}°</b> / ${Math.round(daily.temperature_2m_min[i])}°</div></div>`;
+  }).join('');
   el.innerHTML = `
-    <div class="weather-left">
-      <div class="weather-icon">${icon}</div>
-      <div class="weather-temp">${temp}<sup>°F</sup></div>
-      <div class="weather-desc">${desc}</div>
-      <div class="weather-location">Colby, KS</div>
-    </div>
-    <div class="weather-right">
-      <div class="weather-today">
-        <div class="weather-label">Today</div>
-        <div class="weather-hilo"><span class="hi">High ${hi0}°</span> &nbsp;·&nbsp; <span class="lo">Low ${lo0}°</span></div>
+    <div class="w-main">
+      <div class="w-left">${wxIcon(code, '#64c2dc')}<div class="w-temp">${temp}°</div><div class="w-desc">${desc}</div><div class="w-loc">Colby, KS</div></div>
+      <div class="w-right">
+        <div><div class="pill">Today</div><div class="w-hilo">High <span class="hi">${hi0}°</span> <span class="sep">/</span> Low <span class="hi">${lo0}°</span></div></div>
+        <div class="w-rule"></div>
+        <div class="w-label">3-day forecast</div>
+        <div class="w-cards">${cards}</div>
       </div>
-      <div class="weather-label">3-Day Forecast</div>
-      <div class="forecast-row">
-        ${forecast.map(f=>`<div class="forecast-day"><div class="fc-name">${f.day}</div><div class="fc-icon">${f.icon}</div><div class="fc-temps"><span class="hi">${f.hi}°</span><span style="opacity:0.4"> / </span><span class="lo">${f.lo}°</span></div></div>`).join('')}
-      </div>
-    </div>`;
+    </div>${foot}`;
   return el;
 }
 
@@ -735,55 +1021,91 @@ function buildSlide(s) {
   return el;
 }
 
+// Set LOGO_SRC to the full raw.githubusercontent.com URL of the Citizens Health logo (PNG with a transparent
+// background works best). While it is empty, the footer shows the name as text.
+const LOGO_SRC = "";
+function logo(variant) {
+  return LOGO_SRC
+    ? `<div class="logo"><img src="${LOGO_SRC}" alt="Citizens Health"></div>`
+    : `<div class="logo logo-${variant}">Citizens Health</div>`;
+}
+const U = n => `font-size:calc(var(--u)*${n})`;
+function pick(len, steps) { for (const [max, size] of steps) if (len <= max) return size; return steps[steps.length - 1][1]; }
+const plain = h => String(h).replace(/<[^>]*>/g, '');
+
+// Line art for the blue "B" slides. Choose one per slide with  art: "bone"  or let the department decide.
+const ART = {
+  bone:  { box: 'right:calc(var(--u)*-150);top:calc(var(--u)*30);width:calc(var(--u)*760);height:calc(var(--u)*434);transform:rotate(-24deg)', vb: '0 0 700 400',
+           svg: '<rect x="130" y="165" width="440" height="70"/><circle cx="120" cy="155" r="52"/><circle cx="120" cy="245" r="52"/><circle cx="580" cy="155" r="52"/><circle cx="580" cy="245" r="52"/>' },
+  heart: { box: 'right:calc(var(--u)*-20);top:calc(var(--u)*70);width:calc(var(--u)*460);height:calc(var(--u)*414)', vb: '0 0 200 180',
+           svg: '<path d="M100 170 C20 110 0 60 40 30 C70 8 100 30 100 50 C100 30 130 8 160 30 C200 60 180 110 100 170 Z"/>' },
+  drop:  { box: 'right:calc(var(--u)*40);top:calc(var(--u)*60);width:calc(var(--u)*400);height:calc(var(--u)*400)', vb: '0 0 200 200',
+           svg: '<path d="M100 10 C100 10 30 90 30 130 A70 70 0 0 0 170 130 C170 90 100 10 100 10 Z"/>' },
+  rings: { box: 'right:calc(var(--u)*-60);top:calc(var(--u)*40);width:calc(var(--u)*480);height:calc(var(--u)*480)', vb: '0 0 200 200',
+           svg: '<circle cx="100" cy="100" r="92" fill="none" stroke="#64c2dc" stroke-width="14"/><circle cx="100" cy="100" r="60" fill="none" stroke="#64c2dc" stroke-width="14"/><circle cx="100" cy="100" r="28"/>' },
+  waves: { box: 'right:calc(var(--u)*0);top:calc(var(--u)*50);width:calc(var(--u)*480);height:calc(var(--u)*480)', vb: '0 0 200 200',
+           svg: '<g fill="none" stroke="#64c2dc" stroke-width="14" stroke-linecap="round"><path d="M68.3 67.9 A50 50 0 0 1 68.3 132.1"/><path d="M98.9 42.1 A90 90 0 0 1 98.9 157.9"/><path d="M129.6 16.4 A130 130 0 0 1 129.6 183.6"/></g><circle cx="30" cy="100" r="16"/>' },
+  plus:  { box: 'right:calc(var(--u)*20);top:calc(var(--u)*50);width:calc(var(--u)*440);height:calc(var(--u)*440)', vb: '0 0 200 200',
+           svg: '<rect x="70" y="10" width="60" height="180" rx="8"/><rect x="10" y="70" width="180" height="60" rx="8"/>' },
+};
+const ART_BY_DEPT = {
+  pt:'bone', ot:'rings', sp:'bone', cr:'heart', or:'bone',
+  al:'rings', au:'waves', ca:'heart', co:'rings', di:'drop', en:'drop', et:'waves', gs:'plus', gy:'plus', mf:'heart',
+  ne:'drop', nr:'rings', on:'drop', op:'rings', pm:'waves', po:'bone', ps:'rings', pu:'waves', rh:'bone',
+  ur:'drop', va:'heart', sl:'rings', ss:'plus'
+};
+function artFor(s) {
+  const a = ART[s.art] || ART[ART_BY_DEPT[s.dept]] || ART.rings;
+  return `<div class="b-art" style="${a.box}"><svg aria-hidden="true" viewBox="${a.vb}"><g fill="#64c2dc" opacity="0.28">${a.svg}</g></svg></div>`;
+}
+
+// A: big number
 function buildStat(s, d) {
+  const numSize = Math.min(250, Math.floor(360 / ((plain(s.stat).length + 0.7 * (plain(s.stat).match(/%/g) || []).length) * 0.64)));
+  const headSize = pick(plain(s.headline).length, [[40, 46], [60, 40], [200, 34]]);
+  const bodySize = pick(plain(s.body).length, [[110, 22], [190, 20], [400, 18]]);
   return `
-    <div class="stat-panel" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <div class="stat-num">${s.stat}</div>
-      <div class="stat-unit">${s.unit}</div>
+    <div class="a-main">
+      <div class="a-stat"><div class="a-num" style="${U(numSize)}">${s.stat}</div><div class="a-unit">${s.unit}</div></div>
+      <div class="a-rule"></div>
+      <div class="a-text">
+        <div class="pill">${s.tag}</div>
+        <div class="a-head" style="${U(headSize)}">${s.headline}</div>
+        <div class="a-body" style="${U(bodySize)}">${s.body}</div>
+      </div>
     </div>
-    <div class="text-panel">
-      <span class="slide-tag" style="background:${d.light};color:${d.color}">${s.tag}</span>
-      <div class="slide-headline">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
+    <div class="a-stripe"></div>
+    <div class="a-foot"><div class="foot-name">${d.name}</div>${logo('light')}</div>`;
 }
 
+// B: blue ground with line art
 function buildHero(s, d) {
+  const headSize = pick(plain(s.headline).length, [[44, 56], [66, 46], [200, 38]]);
+  const bodySize = pick(plain(s.body).length, [[110, 23], [190, 21], [400, 19]]);
   return `
-    <div class="hero-inner" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <span class="slide-tag">${s.tag}</span>
-      <div class="slide-headline">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name">${d.name}</div>
-    </div>`;
-}
-
-function buildTip(s, d) {
-  return `
-    <div class="tip-bar" style="background:${d.color}"></div>
-    <div class="tip-content" style="background:${d.light}">
-      <span class="slide-tag" style="background:rgba(255,255,255,0.6);color:${d.color}">${s.tag}</span>
-      <div class="slide-headline" style="color:#1A1A1A">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
-}
-
-function buildSplit(s, d) {
-  return `
-    <div class="split-left" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <span class="slide-tag" style="background:rgba(255,255,255,0.18);color:#fff">${s.tag}</span>
-      <div class="slide-headline" style="color:#fff">${s.headline}</div>
+    ${artFor(s)}
+    <div class="b-text">
+      <div class="b-pill">${s.tag}</div>
+      <div class="b-head" style="${U(headSize)}">${s.headline}</div>
+      <div class="b-body" style="${U(bodySize)}">${s.body}</div>
     </div>
-    <div class="split-right">
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
+    <div class="b-foot"><div class="foot-name">${d.name}</div>${logo('light')}</div>`;
 }
+
+// C: type only (used for both "tip" and "split" slides)
+function buildTypeOnly(s, d) {
+  const headSize = pick(plain(s.headline).length, [[30, 84], [48, 70], [66, 58], [200, 46]]);
+  const bodySize = pick(plain(s.body).length, [[110, 26], [190, 23], [400, 20]]);
+  return `
+    <div class="c-top"><i></i><div class="foot-name">${d.name}</div></div>
+    <div class="c-mid">
+      <div class="c-head" style="${U(headSize)}">${s.headline}</div>
+      <div class="c-body" style="${U(bodySize)}">${s.body}</div>
+    </div>
+    <div class="c-bot"><div class="c-tag">${s.tag}</div>${logo('dark')}</div>`;
+}
+function buildTip(s, d)   { return buildTypeOnly(s, d); }
+function buildSplit(s, d) { return buildTypeOnly(s, d); }
 
 function buildSpotlight(s, d) {
   const initials = (s.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
